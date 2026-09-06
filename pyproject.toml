@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "forgettable"
-version = "0.1.0"
+version = "0.2.0"
 description = "Structured memory with biological decay for LLM agents. Drop-in. Zero required dependencies."
 readme = "README.md"
 license = { text = "MIT" }
@@ -34,11 +34,11 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/forgettable"
-Documentation = "https://github.com/yourusername/forgettable#readme"
-Repository = "https://github.com/yourusername/forgettable"
-"Bug Tracker" = "https://github.com/yourusername/forgettable/issues"
-Changelog = "https://github.com/yourusername/forgettable/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/pompy001/forgettable"
+Documentation = "https://github.com/pompy001/forgettable#readme"
+Repository = "https://github.com/pompy001/forgettable"
+"Bug Tracker" = "https://github.com/pompy001/forgettable/issues"
+Changelog = "https://github.com/pompy001/forgettable/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["."]

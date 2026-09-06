@@ -52,7 +52,9 @@ class MemoryUnit:
         """Composite importance: relevance × frequency × recency, trust-weighted."""
         _now = now or time.time()
         freq = self.access_count / (1.0 + self.access_count)
-        days_idle = (_now - self.last_accessed) / 86_400
+        # Clamp at 0: a last_accessed ahead of `now` (clock skew, replayed logs)
+        # otherwise drives the denominator to zero at exactly -1.0 days.
+        days_idle = max(0.0, (_now - self.last_accessed) / 86_400)
         recency = 1.0 / (1.0 + days_idle)
         base = alpha * self.relevance + beta * freq + gamma * recency
         # SYSTEM memories get a 20% importance boost; USER memories a 20% penalty
@@ -81,7 +83,7 @@ class MemoryUnit:
         if self.pinned:
             return 1.0
         _now = now or time.time()
-        t = (_now - self.last_accessed) / 86_400             # days since last access
+        t = max(0.0, (_now - self.last_accessed) / 86_400)   # days since last access (never negative)
         S = max(self.importance(now=_now), 1e-9)             # strength in [0, 1]
         return math.exp(-(t / (S * stability_scale)) ** beta_decay)
 

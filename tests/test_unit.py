@@ -111,3 +111,28 @@ class TestSerialization:
         for trust in TrustLevel:
             m = MemoryUnit("test", trust=trust)
             assert MemoryUnit.from_dict(m.to_dict()).trust == trust
+
+
+class TestClockSkew:
+    """A last_accessed timestamp ahead of now must not break scoring.
+
+    Clock skew is normal in production: NTP corrections, multi-host writers,
+    replayed event logs. Before this guard, days_idle == -1.0 made the recency
+    denominator zero and ZeroDivisionError propagated out of importance().
+    """
+
+    def test_future_timestamp_does_not_raise(self):
+        now = time.time()
+        m = MemoryUnit("fact", last_accessed=now + 86400)
+        m.importance(now=now)   # exactly -1.0 days idle
+
+    def test_future_timestamp_scores_as_freshly_accessed(self):
+        now = time.time()
+        future = MemoryUnit("fact", last_accessed=now + 86400 * 3)
+        fresh = MemoryUnit("fact", last_accessed=now)
+        assert future.importance(now=now) == pytest.approx(fresh.importance(now=now))
+
+    def test_retention_survives_a_future_timestamp(self):
+        now = time.time()
+        m = MemoryUnit("fact", last_accessed=now + 86400)
+        assert 0.0 <= m.retention(beta_decay=0.8, now=now) <= 1.0

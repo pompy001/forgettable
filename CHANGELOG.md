@@ -11,11 +11,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 - `SQLiteBackend` — multi-process safe persistence
-- `SemanticRetriever` — sentence-transformers powered retrieval
 - LangChain adapter (`forgettable.adapters.langchain`)
 - CrewAI adapter (`forgettable.adapters.crewai`)
 - Async `step_async()` for non-blocking decay cycles
 - Namespace-level `purge()` for GDPR compliance
+
+---
+
+## [0.2.0] - 2026-09-06
+
+### Added
+- `SemanticRetriever` — embedding-based relevance scoring via sentence-transformers, with
+  cosine similarity clamped to [0, 1] and per-text embedding cache. Finds meaning-level
+  matches `KeywordRetriever` cannot ("car" ↔ "automobile"). Accepts any `encoder` callable,
+  so OpenAI/Cohere embeddings or a test stub can be substituted for sentence-transformers.
+  Install with `pip install forgettable[semantic]`.
+- Exported `SemanticRetriever` from `forgettable.retrieval`.
+
+### Fixed
+- `pyproject.toml` `[project.urls]` pointed at `github.com/yourusername/forgettable`, so every
+  link on the PyPI page 404'd. Now points at `github.com/pompy001/forgettable`.
+- `keyword.py` docstring and the `semantic` optional-dependency extra both instructed users to
+  import `forgettable.retrieval.semantic`, which did not exist — `ModuleNotFoundError`. The
+  module now ships.
+
+### Notes
+- `__version__` and the `pyproject.toml` version are now covered by a test; they had no guard
+  against drifting apart.
 
 ---
 
