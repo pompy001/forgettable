@@ -24,7 +24,7 @@ from forgettable.memory import (
 from forgettable.profiles import ASSISTANT, RESEARCHER, TASK, Profile
 from forgettable.unit import MemoryUnit, TrustLevel
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = [
     # Core
     "Memory",
